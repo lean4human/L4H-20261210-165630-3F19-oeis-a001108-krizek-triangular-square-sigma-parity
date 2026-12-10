@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165630-3F19-oeis-a001108-krizek-triangular-square-sigma-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $T_n=\\frac{n(n+1)}{2}$ be the $n$-th triangular number. For each positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of its positive divisors.\n\nIs it true that for every positive integer $n$, $T_n$ is a perfect square if and only if both $\\sigma(n)$ and $\\sigma(T_n)$ are odd? In other words, do the two odd divisor sums characterize the positive terms of OEIS A001108?",
+          "title": "Jaroslav Krizek’s OEIS A001108 conjecture on divisor-sum parity at square triangular indices",
+          "value": "The proposed test recognizes when a triangular number is a square by checking the parity of two divisor sums, one at the index and one at the triangular number."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记第 $n$ 个三角数为 $T_n=\\frac{n(n+1)}{2}$。对任意正整数 $m$，记 $m$ 的所有正约数之和为 $\\sigma(m)=\\sum_{d\\mid m}d$。\n\n是否对每个正整数 $n$ 都有如下等价关系：$T_n$ 是完全平方数，当且仅当 $\\sigma(n)$ 与 $\\sigma(T_n)$ 都是奇数？换言之，这两个约数和同为奇数的条件，是否恰好刻画了 OEIS A001108 的所有正项？",
+          "title": "Jaroslav Krizek 的 OEIS A001108 猜想：平方三角数下标的约数和奇偶性",
+          "value": "这一判据用两个约数和的奇偶性来识别完全平方的三角数。两个约数和分别取自三角数的下标和三角数本身。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A001108, NAME (%N) and the 16th COMMENTS entry (%C). The conjecture sentence begins “Conjecture: Also numbers n such that sigma(n)” and is signed Jaroslav Krizek, August 5, 2016. The adjacent links identify A000203 and A074285 as the two divisor-sum sequences.",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane is credited with the A001108 entry. Jaroslav Krizek proposed the divisor-sum characterization on August 5, 2016. The fixed TrureTuring theorem proves both directions for every positive index.",
+        "revision": "e0cb85e2dcd338a2a524a96111c2307ae19c9395",
+        "sha256": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647"
+      },
+      "state": "preparing",
+      "target_digest": "3edadc2ed7890f464a00ab8d96331d0a2ea0cd4aa03a41230d43f74569f2f520"
+    }
+  }
 }
