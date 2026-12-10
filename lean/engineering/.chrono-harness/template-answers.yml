@@ -13,7 +13,7 @@ native_check_keep_seconds: 0
 portable_guides: false
 project_guide: ''
 release_plan: {}
-repository: the-omega-institute/lean4human-prover-template
+repository: lean4human/L4H-20261210-165630-3F19-oeis-a001108-krizek-triangular-square-sigma-parity
 strict_host_adapters: {}
 tool_install_channels: pinned
 tool_versions: {}
