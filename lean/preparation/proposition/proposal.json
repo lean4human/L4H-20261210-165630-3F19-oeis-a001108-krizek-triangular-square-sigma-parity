@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every positive integer $n$,",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $T_n=\\frac{n(n+1)}{2}$ be the $n$-th triangular number.",
+      "id": "triangular-number",
+      "lean_fragment": "n * (n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A perfect square means $b^2$ for some nonnegative integer $b$.",
+      "id": "square-witness",
+      "lean_fragment": "IsSquare (n * (n + 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both $\\sigma(n)$ and $\\sigma(T_n)$ are odd",
+      "id": "both-odd",
+      "lean_fragment": "Odd (ArithmeticFunction.sigma 1 n) ∧\n        Odd (ArithmeticFunction.sigma 1 (n * (n + 1) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every positive integer $n$, $T_n$ is a perfect square if and only if both $\\sigma(n)$ and $\\sigma(T_n)$ are odd? In other words, do the two odd divisor sums characterize the positive terms of OEIS A001108?",
+      "id": "equivalence",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    (IsSquare (n * (n + 1) / 2) ↔\n      (Odd (ArithmeticFunction.sigma 1 n) ∧\n        Odd (ArithmeticFunction.sigma 1 (n * (n + 1) / 2))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0cb85e2dcd338a2a524a96111c2307ae19c9395",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the two directions of the proposed test uniformly for all positive natural indices. The fixed TrureTuring declaration supplies a proof of the same equivalence.",
+      "credit": "Jaroslav Krizek proposed the divisor-sum criterion on August 5, 2016. OEIS credits N. J. A. Sloane for the entry. The formal proof is credited to TrureTuring contributors.",
+      "motivation": "The square triangular indices of OEIS A001108 have a recurrence. Krizek’s conjecture asks for a membership test using divisor sums at the index and its triangular number.",
+      "statement": "For a positive integer $n$, let $T_n=\\frac{n(n+1)}{2}$ be the $n$-th triangular number. For each positive integer $m$, let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of its positive divisors.\n\nIs it true that for every positive integer $n$, $T_n$ is a perfect square if and only if both $\\sigma(n)$ and $\\sigma(T_n)$ are odd? In other words, do the two odd divisor sums characterize the positive terms of OEIS A001108?",
+      "title": "Jaroslav Krizek’s OEIS A001108 conjecture on divisor-sum parity at square triangular indices"
+    },
+    "zh": {
+      "contribution": "Lean 目标写出此判据在所有正整数下标上的两个方向。固定的 TrureTuring 声明证明同一等价命题。",
+      "credit": "Jaroslav Krizek 于 2016 年 8 月 5 日提出约数和判据。数列条目署名 N. J. A. Sloane，形式化证明归功于 TrureTuring 贡献者。",
+      "motivation": "OEIS A001108 通过三角数为完全平方定义数列。Krizek 提出用下标与对应三角数的约数和奇偶性来识别数列的正项。",
+      "statement": "对正整数 $n$，记第 $n$ 个三角数为 $T_n=\\frac{n(n+1)}{2}$。对任意正整数 $m$，记 $m$ 的所有正约数之和为 $\\sigma(m)=\\sum_{d\\mid m}d$。\n\n是否对每个正整数 $n$ 都有如下等价关系：$T_n$ 是完全平方数，当且仅当 $\\sigma(n)$ 与 $\\sigma(T_n)$ 都是奇数？换言之，这两个约数和同为奇数的条件，是否恰好刻画了 OEIS A001108 的所有正项？",
+      "title": "Jaroslav Krizek 的 OEIS A001108 猜想：平方三角数下标的约数和奇偶性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165630-3F19-oeis-a001108-krizek-triangular-square-sigma-parity",
+  "review_scope": {
+    "boundary_cases": "The entry includes zero as a term by definition. At zero the triangular number is square while Mathlib sigma at zero is even, so the parity criterion is stated for positive indices.",
+    "correspondence": {
+      "conclusion": "For every positive index n, T_n is a perfect square if and only if the divisor sums at n and at T_n are both odd.",
+      "correspondence": "The guarded universal quantifier, IsSquare, the repeated natural quotient, and the conjunction of two Odd predicates preserve each part of the source criterion.",
+      "definitions": "The nth triangular number is n(n+1)/2 and sigma is the sum of positive divisors. A natural square witness supplies IsSquare, and Odd expresses the parity tests.",
+      "hypotheses": "The criterion ranges over positive integers n. Both divisor-sum arguments are then positive, including T_n because n(n+1) is at least two and even.",
+      "reviewer": "site-review-8owILndL_Kl_RqDgRyjw2PE85bZFSHEx3ZBDoDb5ffU",
+      "scope": "The selected conjecture is Krizek’s criterion for the positive terms of A001108. The recurrence and NSW interleaving describe the entry, and the adjacent Kotesovec conjecture concerns first occurrences in A123737.",
+      "source_statement": "OEIS A001108 NAME gives the square triangular indices. Krizek’s August 5, 2016 comment proposes the pair of odd divisor sums as a further description of the same indices."
+    },
+    "dependencies": "The frozen target uses Mathlib.NumberTheory.ArithmeticFunction.Misc and standard natural arithmetic, square and oddness predicates. The fixed TrureTuring declaration cites the same proposition for the proof submission.",
+    "domains": "The index, both inputs of the divisor-sum function, and the triangular number are positive naturals. The square witness belongs to the nonnegative naturals.",
+    "nonvacuity": "For n=1 the triangular number and both divisor sums are 1. For n=2 the triangular number is 3 and its divisor sum is 4, so both sides of the tested equivalence are false.",
+    "preparer": "site-publication-e0cb85e2dcd338a2a524a96111c2307ae19c9395",
+    "reviewer": "site-review-8owILndL_Kl_RqDgRyjw2PE85bZFSHEx3ZBDoDb5ffU",
+    "source_sha256": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647",
+    "target_digest": "3edadc2ed7890f464a00ab8d96331d0a2ea0cd4aa03a41230d43f74569f2f520"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A001108, NAME (%N) and the 16th COMMENTS entry (%C). The conjecture sentence begins “Conjecture: Also numbers n such that sigma(n)” and is signed Jaroslav Krizek, August 5, 2016. The adjacent links identify A000203 and A074285 as the two divisor-sum sequences.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane is credited with the A001108 entry. Jaroslav Krizek proposed the divisor-sum characterization on August 5, 2016. The fixed TrureTuring theorem proves both directions for every positive index.",
+    "revision": "e0cb85e2dcd338a2a524a96111c2307ae19c9395",
+    "sha256": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647"
+  },
+  "source_digest": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647",
+  "sources": {
+    "README.md": {
+      "sha256": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (IsSquare (n * (n + 1) / 2) ↔\n      (Odd (ArithmeticFunction.sigma 1 n) ∧\n        Odd (ArithmeticFunction.sigma 1 (n * (n + 1) / 2))))\n",
+    "state": "preparing",
+    "target_digest": "3edadc2ed7890f464a00ab8d96331d0a2ea0cd4aa03a41230d43f74569f2f520"
+  },
+  "target_id": "proposition"
+}

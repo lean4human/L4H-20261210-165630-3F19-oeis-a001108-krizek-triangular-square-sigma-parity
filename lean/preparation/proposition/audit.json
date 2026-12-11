@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS sequence starts at a(0)=0. The guard leaves that term outside the parity criterion because T_0 is square and sigma(0)=0 is even.",
+      "clause": "positive-index",
+      "conclusion": "The target requires the equivalence for each positive n without a bound or an additional membership premise.",
+      "definitions": "The index n is the same number in T_n and sigma(n). It is a candidate sequence value, distinct from the enumeration index of a(n).",
+      "dependencies": "The comparison 0 < n is on natural numbers and is applied before evaluating the two sides of the criterion.",
+      "hypotheses": "The antecedent 0 < n is precisely the positive-integer restriction and precedes the entire equivalence.",
+      "nonvacuity": "The guard is satisfied by n=1, a positive sequence value whose triangular number and both divisor sums equal 1.",
+      "quantifiers": "Every positive integer index is represented by a universally quantified natural n under the guard 0 < n.",
+      "scope_and_credit": "The positive part of A001108 is the domain of the criterion from Jaroslav Krizek’s August 2016 comment and its linked divisor sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least positive index, the expression evaluates to 1. At zero it would evaluate to 0, outside the guarded statement.",
+      "clause": "triangular-number",
+      "conclusion": "Natural division by two is exact here and gives the same positive triangular number used by both sides of the target.",
+      "definitions": "The source’s n-th triangular number is n(n+1)/2. Lean uses n * (n + 1) / 2 in both the square test and the second divisor sum.",
+      "dependencies": "Natural-number arithmetic provides multiplication, addition and division. Consecutive parity identifies the natural quotient with the source fraction.",
+      "hypotheses": "For each positive n, the product of the consecutive integers n and n+1 is even and at least two.",
+      "nonvacuity": "For n=2 the product is 6 and the division gives 3, so the expression uses ordinary integer triangular values even at a nonsquare input.",
+      "quantifiers": "T_n is calculated at each n bound by the main universal quantifier on positive integers.",
+      "scope_and_credit": "A001108 names these as triangular numbers in its definition and in Krizek’s comment. The explicit formula unpacks that terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=1 the only positive divisor is 1. The Mathlib value at zero is outside both applications under the guard.",
+      "clause": "divisor-sum",
+      "conclusion": "The target uses the same divisor sum for the index and the triangular number. The two inputs match A000203(n) and A074285(n).",
+      "definitions": "ArithmeticFunction.sigma 1 at a positive natural m sums the first powers of its positive divisors, giving precisely the stated sum.",
+      "dependencies": "The frozen import Mathlib.NumberTheory.ArithmeticFunction.Misc supplies ArithmeticFunction.sigma. Exponent 1 implements an unweighted sum of divisor values.",
+      "hypotheses": "The positivity guard ensures n is positive and T_n is positive, so both uses lie in the stated divisor-sum domain.",
+      "nonvacuity": "At n=2 the two concrete arguments are 2 and 3, and their divisor sums are 3 and 4 respectively.",
+      "quantifiers": "The manuscript defines the divisor sum for every positive m. The target instantiates it at n and at T_n for each positive n.",
+      "scope_and_credit": "The two sequence links in Krizek’s comment identify the source of these definitions and the precise argument of each divisor sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a positive triangular number, zero cannot serve as its square witness. It is still included in the allowed witness type from the manuscript.",
+      "clause": "square-witness",
+      "conclusion": "The entire triangular number is asserted to be a square on the left side of the equivalence.",
+      "definitions": "IsSquare on natural numbers asserts equality with a product of a natural witness with itself, which is equivalent to equality with b squared.",
+      "dependencies": "The natural-number multiplication instance fixes the witness domain of IsSquare in the frozen expression.",
+      "hypotheses": "The target takes the square predicate of the natural triangular number at positive n. The witness itself is allowed to be nonnegative.",
+      "nonvacuity": "The positive input n=1 has the natural witness b=1. The next index n=2 gives T_2=3, which has no natural square witness.",
+      "quantifiers": "At each admissible n the perfect square predicate admits a witness b in the natural numbers.",
+      "scope_and_credit": "Squareness of the triangular number is how OEIS defines the sequence. The witness wording in the manuscript expands that property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 both oddness conditions hold. At n=2 the second divisor sum is 4, which makes the conjunction false.",
+      "clause": "both-odd",
+      "conclusion": "Both oddness conditions are necessary in the forward direction and together form the sufficient condition in the reverse direction.",
+      "definitions": "Odd on naturals expresses odd parity. The conjunction requires Odd (sigma 1 n) and Odd (sigma 1 T_n) simultaneously.",
+      "dependencies": "The formula uses the standard natural-number Odd predicate and logical conjunction with the same sigma 1 at both arguments.",
+      "hypotheses": "The two divisor sums are defined on positive arguments under the single index guard that applies to the entire biconditional.",
+      "nonvacuity": "The n=1 values make the conjunction true, so it supplies an actual instance of the antecedent for the reverse implication.",
+      "quantifiers": "At each positive n the two oddness predicates are evaluated at that same n and its derived triangular number.",
+      "scope_and_credit": "Krizek explicitly says both divisor sums are odd. His links identify the index sum as A000203(n) and the triangular sum as A074285(n).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive term is included and the leading zero is excluded. The criterion is exercised also at positive n outside the sequence.",
+      "clause": "equivalence",
+      "conclusion": "The Lean biconditional proves that every square triangular index satisfies both parity tests and that every index satisfying those tests has square T_n.",
+      "definitions": "The left side tests T_n for squareness. The right side conjoins the two odd divisor-sum predicates at n and T_n.",
+      "dependencies": "The frozen proposition uses the imported Mathlib divisor sum, natural arithmetic, IsSquare and Odd. It does not depend on a recital of the sequence recurrence.",
+      "hypotheses": "The hypothesis is only 0 < n. Divisibility of the triangular numerator by two and positivity of both sigma inputs follow from this domain.",
+      "nonvacuity": "The positive sequence value n=1 satisfies both sides. At n=2 T_2 is nonsquare and the asserted pair of odd sums fails.",
+      "quantifiers": "One universal natural-number quantifier binds n in the entire equivalence, under the same positivity condition in both directions.",
+      "scope_and_credit": "The sequence-entry definition and Krizek’s second description give a membership equivalence. Sloane is the sequence-entry credit and the proof is attributed to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80a7af37e1389589895d86c73f6178a21daa959019c1aebc436cbf5cdef4983e",
+  "repository": "lean4human/L4H-20261210-165630-3F19-oeis-a001108-krizek-triangular-square-sigma-parity",
+  "reviewer_operation": "site-review-8owILndL_Kl_RqDgRyjw2PE85bZFSHEx3ZBDoDb5ffU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text identifies Krizek’s OEIS criterion by joining the sequence definition and the signed August 5, 2016 comment. These clauses jointly check positive universal scope, the triangular and divisor-sum definitions, the square witness, both oddness conditions and both directions of membership. The separate Kotesovec first-occurrence conjecture has its own locator and proposition. Neri’s positive-index reformulation represents the same parity criterion.",
+  "source_digest": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647",
+  "target_id": "proposition"
+}

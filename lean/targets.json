@@ -24,6 +24,30 @@
           "value": "这一判据用两个约数和的奇偶性来识别完全平方的三角数。两个约数和分别取自三角数的下标和三角数本身。"
         }
       },
+      "review": {
+        "boundary_cases": "The entry includes zero as a term by definition. At zero the triangular number is square while Mathlib sigma at zero is even, so the parity criterion is stated for positive indices.",
+        "correspondence": {
+          "conclusion": "For every positive index n, T_n is a perfect square if and only if the divisor sums at n and at T_n are both odd.",
+          "correspondence": "The guarded universal quantifier, IsSquare, the repeated natural quotient, and the conjunction of two Odd predicates preserve each part of the source criterion.",
+          "definitions": "The nth triangular number is n(n+1)/2 and sigma is the sum of positive divisors. A natural square witness supplies IsSquare, and Odd expresses the parity tests.",
+          "hypotheses": "The criterion ranges over positive integers n. Both divisor-sum arguments are then positive, including T_n because n(n+1) is at least two and even.",
+          "reviewer": "site-review-8owILndL_Kl_RqDgRyjw2PE85bZFSHEx3ZBDoDb5ffU",
+          "scope": "The selected conjecture is Krizek’s criterion for the positive terms of A001108. The recurrence and NSW interleaving describe the entry, and the adjacent Kotesovec conjecture concerns first occurrences in A123737.",
+          "source_statement": "OEIS A001108 NAME gives the square triangular indices. Krizek’s August 5, 2016 comment proposes the pair of odd divisor sums as a further description of the same indices."
+        },
+        "dependencies": "The frozen target uses Mathlib.NumberTheory.ArithmeticFunction.Misc and standard natural arithmetic, square and oddness predicates. The fixed TrureTuring declaration cites the same proposition for the proof submission.",
+        "domains": "The index, both inputs of the divisor-sum function, and the triangular number are positive naturals. The square witness belongs to the nonnegative naturals.",
+        "evidence": {
+          "audit_sha256": "8cb62e54878b212a9a0f635e4215aaeaeee9f83a74d3798c36201a682c0ebcd3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80a7af37e1389589895d86c73f6178a21daa959019c1aebc436cbf5cdef4983e"
+        },
+        "nonvacuity": "For n=1 the triangular number and both divisor sums are 1. For n=2 the triangular number is 3 and its divisor sum is 4, so both sides of the tested equivalence are false.",
+        "preparer": "site-publication-e0cb85e2dcd338a2a524a96111c2307ae19c9395",
+        "reviewer": "site-review-8owILndL_Kl_RqDgRyjw2PE85bZFSHEx3ZBDoDb5ffU",
+        "source_sha256": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647",
+        "target_digest": "3edadc2ed7890f464a00ab8d96331d0a2ea0cd4aa03a41230d43f74569f2f520"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "e0cb85e2dcd338a2a524a96111c2307ae19c9395",
         "sha256": "8a1d320d1df8c6561d3431540b12cd84c12d8e653c4317b25335b8e36903d647"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3edadc2ed7890f464a00ab8d96331d0a2ea0cd4aa03a41230d43f74569f2f520"
     }
   }
